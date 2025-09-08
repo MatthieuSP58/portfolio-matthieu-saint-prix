@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface Bancaire - Summit Bank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Roboto", sans-serif;
+            background-image: url("../Interface_Banque/pexels-banque.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            padding: 20px 0;
+            text-align: center;
+            color: white;   
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #96bec1 0%, #3865ed 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .client-section, .operations-section {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #d4af37;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, #b8941f 0%, #e6c200 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            border: none;
+        }
+
+        .client-item {
+            padding: 12px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .client-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .client-item.active {
+            background: #d4af37;
+            color: white;
+            border-left-color: #b8941f;
+        }
+
+        .balance {
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .balance.positive {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .balance.negative {
+            background: linear-gradient(135deg, #f8d7da, #f1b2b7);
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .operation-item {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .operation-item.deposit {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .operation-item.withdrawal {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-top: 4px solid #d4af37;
+        }
+
+        .stat-card h5 {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <img src="../Interface_Banque/LogoBank.png" alt="Logo Bank">
+        </div>
+
+        <div class="content">
+            <!-- Notifications -->
+            <div id="notifications"></div>
+
+            <!-- Section Client -->
+            <div class="client-section fade-in">
+                <h3><i class="fas fa-users"></i> Gestion des Clients</h3>
+                
+                <div class="row mb-3">
+                    <div class="col-md-8">
+                        <input type="text" class="form-control" id="clientName" placeholder="Nom du client">
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-primary w-100" onclick="bankManager.addClient()">
+                            <i class="fas fa-user-plus"></i> Ajouter Client
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Liste des Clients</h5>
+                        <div id="clientList" class="border rounded p-2" style="min-height: 200px; max-height: 300px; overflow-y: auto;">
+                            <p class="text-muted text-center">Aucun client enregistré</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Client Sélectionné</h5>
+                        <div class="alert alert-info">
+                            <i class="fas fa-user"></i> 
+                            <span id="selectedClientName">Aucun client sélectionné</span>
+                        </div>
+                        <div class="stats-cards">
+                            <div class="stat-card">
+                                <h5>Nombre d'opérations</h5>
+                                <div class="stat-value" id="operationCount">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h5>Dernière opération</h5>
+                                <div class="stat-value" id="lastOperation">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Opérations -->
+            <div class="operations-section fade-in">
+                <h3><i class="fas fa-exchange-alt"></i> Opérations Bancaires</h3>
+                
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <button class="btn btn-success w-100" onclick="bankManager.showDepositModal()" id="depositBtn" disabled>
+                            <i class="fas fa-plus-circle"></i> Dépôt
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-danger w-100" onclick="bankManager.showWithdrawModal()" id="withdrawBtn" disabled>
+                            <i class="fas fa-minus-circle"></i> Retrait
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-info w-100" onclick="bankManager.showHistoryModal()" id="historyBtn" disabled>
+                            <i class="fas fa-history"></i> Historique
+                        </button>
+                    </div>
+                </div>
+
+                <div id="balanceDisplay" class="balance positive" style="display: none;">
+                    Solde: 0,00€
+                </div>
+
+                <div id="recentOperations"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour Dépôt -->
+    <div class="modal fade" id="depositModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Effectuer un Dépôt</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="depositAmount" class="form-label">Montant à déposer (€)</label>
+                        <input type="number" class="form-control" id="depositAmount" min="0.01" step="0.01" placeholder="0.00">
+                        <div class="invalid-feedback" id="depositError"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="depositDescription" class="form-label">Description (optionnelle)</label>
+                        <input type="text" class="form-control" id="depositDescription" placeholder="Ex: Salaire, Remboursement...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-success" onclick="bankManager.processDeposit()">Confirmer le Dépôt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour Retrait -->
+    <div class="modal fade" id="withdrawModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-minus-circle"></i> Effectuer un Retrait</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="withdrawAmount" class="form-label">Montant à retirer (€)</label>
+                        <input type="number" class="form-control" id="withdrawAmount" min="0.01" step="0.01" placeholder="0.00">
+                        <div class="invalid-feedback" id="withdrawError"></div>
+                        <div class="form-text">
+                            Solde disponible: <span id="availableBalance">0,00€</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="withdrawDescription" class="form-label">Description (optionnelle)</label>
+                        <input type="text" class="form-control" id="withdrawDescription" placeholder="Ex: Retrait DAB, Achat...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-danger" onclick="bankManager.processWithdraw()">Confirmer le Retrait</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Historique -->
+    <div class="modal fade" id="historyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-history"></i> Historique des Opérations</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="fullHistory"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-primary" onclick="bankManager.exportHistory()">
+                        <i class="fas fa-download"></i> Exporter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        class BankManager {
+            constructor() {
+                this.currentClient = null;
+                this.init();
+            }
+
+            init() {
+                // Restaurer le client précédemment sélectionné
+                const savedClient = localStorage.getItem('currentClient');
+                if (savedClient && this.clientExists(savedClient)) {
+                    this.selectClient(savedClient);
+                }
+                this.updateClientList();
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                // Entrée pour ajouter un client
+                document.getElementById('clientName').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.addClient();
+                    }
+                });
+            }
+
+            clientExists(clientName) {
+                return localStorage.getItem(`client_${clientName}`) !== null;
+            }
+
+            addClient() {
+                const clientNameInput = document.getElementById('clientName');
+                const clientName = clientNameInput.value.trim();
+                
+                if (!clientName) {
+                    this.showNotification('Veuillez entrer un nom de client.', 'warning');
+                    return;
+                }
+
+                if (this.clientExists(clientName)) {
+                    this.showNotification('Ce client existe déjà.', 'warning');
+                    return;
+                }
+
+                // Créer un nouveau client avec un historique vide
+                const clientData = {
+                    operations: [],
+                    createdAt: new Date().toISOString(),
+                    balance: 0
+                };
+
+                localStorage.setItem(`client_${clientName}`, JSON.stringify(clientData));
+                clientNameInput.value = '';
+                
+                this.selectClient(clientName);
+                this.updateClientList();
+                this.showNotification(`Client "${clientName}" ajouté avec succès.`, 'success');
+            }
+
+            selectClient(clientName) {
+                this.currentClient = clientName;
+                localStorage.setItem('currentClient', clientName);
+                
+                document.getElementById('selectedClientName').textContent = clientName;
+                
+                // Activer les boutons d'opération
+                document.getElementById('depositBtn').disabled = false;
+                document.getElementById('withdrawBtn').disabled = false;
+                document.getElementById('historyBtn').disabled = false;
+                
+                this.updateOperationsDisplay();
+                this.updateClientList(); // Pour mettre à jour la sélection visuelle
+            }
+
+            updateClientList() {
+                const clientList = document.getElementById('clientList');
+                const clients = this.getAllClients();
+                
+                if (clients.length === 0) {
+                    clientList.innerHTML = '<p class="text-muted text-center">Aucun client enregistré</p>';
+                    return;
+                }
+
+                clientList.innerHTML = clients.map(client => `
+                    <div class="client-item ${client === this.currentClient ? 'active' : ''}" 
+                         onclick="bankManager.selectClient('${client}')">
+                        <i class="fas fa-user"></i> ${client}
+                    </div>
+                `).join('');
+            }
+
+            getAllClients() {
+                const clients = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key.startsWith('client_')) {
+                        clients.push(key.replace('client_', ''));
+                    }
+                }
+                return clients.sort();
+            }
+
+            getClientData(clientName) {
+                const data = localStorage.getItem(`client_${clientName}`);
+                return data ? JSON.parse(data) : { operations: [], balance: 0 };
+            }
+
+            updateClientData(clientName, data) {
+                localStorage.setItem(`client_${clientName}`, JSON.stringify(data));
+            }
+
+            showDepositModal() {
+                if (!this.currentClient) return;
+                
+                document.getElementById('depositAmount').value = '';
+                document.getElementById('depositDescription').value = '';
+                document.getElementById('depositError').textContent = '';
+                document.getElementById('depositAmount').classList.remove('is-invalid');
+                
+                new bootstrap.Modal(document.getElementById('depositModal')).show();
+            }
+
+            showWithdrawModal() {
+                if (!this.currentClient) return;
+                
+                const clientData = this.getClientData(this.currentClient);
+                document.getElementById('availableBalance').textContent = 
+                    this.formatCurrency(clientData.balance);
+                
+                document.getElementById('withdrawAmount').value = '';
+                document.getElementById('withdrawDescription').value = '';
+                document.getElementById('withdrawError').textContent = '';
+                document.getElementById('withdrawAmount').classList.remove('is-invalid');
+                
+                new bootstrap.Modal(document.getElementById('withdrawModal')).show();
+            }
+
+            processDeposit() {
+                const amount = parseFloat(document.getElementById('depositAmount').value);
+                const description = document.getElementById('depositDescription').value.trim();
+                const errorElement = document.getElementById('depositError');
+                const amountInput = document.getElementById('depositAmount');
+                
+                if (!amount || amount <= 0) {
+                    errorElement.textContent = 'Veuillez entrer un montant valide.';
+                    amountInput.classList.add('is-invalid');
+                    return;
+                }
+
+                const clientData = this.getClientData(this.currentClient);
+                const operation = {
+                    type: 'deposit',
+                    amount: amount,
+                    description: description || 'Dépôt',
+                    date: new Date().toISOString(),
+                    id: Date.now()
+                };
+
+                clientData.operations.push(operation);
+                clientData.balance += amount;
+                this.updateClientData(this.currentClient, clientData);
+                
+                bootstrap.Modal.getInstance(document.getElementById('depositModal')).hide();
+                this.updateOperationsDisplay();
+                this.showNotification(`Dépôt de ${this.formatCurrency(amount)} effectué.`, 'success');
+            }
+
+            processWithdraw() {
+                const amount = parseFloat(document.getElementById('withdrawAmount').value);
+                const description = document.getElementById('withdrawDescription').value.trim();
+                const errorElement = document.getElementById('withdrawError');
+                const amountInput = document.getElementById('withdrawAmount');
+                
+                if (!amount || amount <= 0) {
+                    errorElement.textContent = 'Veuillez entrer un montant valide.';
+                    amountInput.classList.add('is-invalid');
+                    return;
+                }
+
+                const clientData = this.getClientData(this.currentClient);
+                
+                if (amount > clientData.balance) {
+                    errorElement.textContent = 'Solde insuffisant.';
+                    amountInput.classList.add('is-invalid');
+                    return;
+                }
+
+                const operation = {
+                    type: 'withdrawal',
+                    amount: amount,
+                    description: description || 'Retrait',
+                    date: new Date().toISOString(),
+                    id: Date.now()
+                };
+
+                clientData.operations.push(operation);
+                clientData.balance -= amount;
+                this.updateClientData(this.currentClient, clientData);
+                
+                bootstrap.Modal.getInstance(document.getElementById('withdrawModal')).hide();
+                this.updateOperationsDisplay();
+                this.showNotification(`Retrait de ${this.formatCurrency(amount)} effectué.`, 'success');
+            }
+
+            updateOperationsDisplay() {
+                if (!this.currentClient) return;
+
+                const clientData = this.getClientData(this.currentClient);
+                const balanceDisplay = document.getElementById('balanceDisplay');
+                const recentOperations = document.getElementById('recentOperations');
+                
+                // Afficher le solde
+                balanceDisplay.style.display = 'block';
+                balanceDisplay.textContent = `Solde: ${this.formatCurrency(clientData.balance)}`;
+                balanceDisplay.className = `balance ${clientData.balance >= 0 ? 'positive' : 'negative'}`;
+                
+                // Afficher les statistiques
+                document.getElementById('operationCount').textContent = clientData.operations.length;
+                document.getElementById('lastOperation').textContent = 
+                    clientData.operations.length > 0 ? 
+                    this.formatDate(clientData.operations[clientData.operations.length - 1].date) : '-';
+                
+                // Afficher les dernières opérations
+                const lastOperations = clientData.operations.slice(-5).reverse();
+                if (lastOperations.length === 0) {
+                    recentOperations.innerHTML = '<p class="text-muted text-center">Aucune opération</p>';
+                } else {
+                    recentOperations.innerHTML = `
+                        <h5>Dernières Opérations</h5>
+                        ${lastOperations.map(op => `
+                            <div class="operation-item ${op.type}">
+                                <div>
+                                    <i class="fas fa-${op.type === 'deposit' ? 'plus' : 'minus'}-circle"></i>
+                                    <strong>${op.description}</strong>
+                                    <small class="text-muted d-block">${this.formatDate(op.date)}</small>
+                                </div>
+                                <div class="fw-bold ${op.type === 'deposit' ? 'text-success' : 'text-danger'}">
+                                    ${op.type === 'deposit' ? '+' : '-'}${this.formatCurrency(op.amount)}
+                                </div>
+                            </div>
+                        `).join('')}
+                    `;
+                }
+            }
+
+            showHistoryModal() {
+                if (!this.currentClient) return;
+                
+                const clientData = this.getClientData(this.currentClient);
+                const historyContainer = document.getElementById('fullHistory');
+                
+                if (clientData.operations.length === 0) {
+                    historyContainer.innerHTML = '<p class="text-muted text-center">Aucune opération enregistrée</p>';
+                } else {
+                    historyContainer.innerHTML = `
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th class="text-end">Montant</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${clientData.operations.slice().reverse().map(op => `
+                                        <tr>
+                                            <td>${this.formatDate(op.date)}</td>
+                                            <td>
+                                                <span class="badge bg-${op.type === 'deposit' ? 'success' : 'danger'}">
+                                                    ${op.type === 'deposit' ? 'Dépôt' : 'Retrait'}
+                                                </span>
+                                            </td>
+                                            <td>${op.description}</td>
+                                            <td class="text-end fw-bold ${op.type === 'deposit' ? 'text-success' : 'text-danger'}">
+                                                ${op.type === 'deposit' ? '+' : '-'}${this.formatCurrency(op.amount)}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+                
+                new bootstrap.Modal(document.getElementById('historyModal')).show();
+            }
+
+            exportHistory() {
+                if (!this.currentClient) return;
+                
+                const clientData = this.getClientData(this.currentClient);
+                const csvContent = this.generateCSV(clientData.operations);
+                
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `historique_${this.currentClient}_${new Date().toISOString().split('T')[0]}.csv`;
+                link.click();
+            }
+
+            generateCSV(operations) {
+                const headers = ['Date', 'Type', 'Description', 'Montant'];
+                const rows = operations.map(op => [
+                    this.formatDate(op.date),
+                    op.type === 'deposit' ? 'Dépôt' : 'Retrait',
+                    op.description,
+                    (op.type === 'deposit' ? '+' : '-') + op.amount.toFixed(2)
+                ]);
+                
+                return [headers, ...rows].map(row => row.join(',')).join('\n');
+            }
+
+            showNotification(message, type = 'info') {
+                const notificationContainer = document.getElementById('notifications');
+                const id = Date.now();
+                
+                const alertClass = {
+                    'success': 'alert-success',
+                    'warning': 'alert-warning',
+                    'danger': 'alert-danger',
+                    'info': 'alert-info'
+                }[type] || 'alert-info';
+                
+                const notification = document.createElement('div');
+                notification.className = `alert ${alertClass} alert-dismissible fade show`;
+                notification.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : type === 'danger' ? 'times-circle' : 'info-circle'}"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                notificationContainer.appendChild(notification);
+                
+                // Auto-dismiss après 5 secondes
+                setTimeout(() => {
+                    if (notification && notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 5000);
+            }
+
+            formatCurrency(amount) {
+                return new Intl.NumberFormat('fr-FR', {
+                    style: 'currency',
+                    currency: 'EUR'
+                }).format(amount);
+            }
+
+            formatDate(dateString) {
+                return new Date(dateString).toLocaleString('fr-FR', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+
+            // Méthode pour supprimer un client (bonus)
+            deleteClient(clientName) {
+                if (confirm(`Êtes-vous sûr de vouloir supprimer le client "${clientName}" et tout son historique ?`)) {
+                    localStorage.removeItem(`client_${clientName}`);
+                    
+                    if (this.currentClient === clientName) {
+                        this.currentClient = null;
+                        localStorage.removeItem('currentClient');
+                        document.getElementById('selectedClientName').textContent = 'Aucun client sélectionné';
+                        document.getElementById('depositBtn').disabled = true;
+                        document.getElementById('withdrawBtn').disabled = true;
+                        document.getElementById('historyBtn').disabled = true;
+                        document.getElementById('balanceDisplay').style.display = 'none';
+                        document.getElementById('recentOperations').innerHTML = '';
+                    }
+                    
+                    this.updateClientList();
+                    this.showNotification(`Client "${clientName}" supprimé.`, 'success');
+                }
+            }
+
+            // Méthode pour sauvegarder toutes les données (export)
+            exportAllData() {
+                const allData = {};
+                const clients = this.getAllClients();
+                
+                clients.forEach(client => {
+                    allData[client] = this.getClientData(client);
+                });
+                
+                const jsonData = JSON.stringify(allData, null, 2);
+                const blob = new Blob([jsonData], { type: 'application/json' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `sauvegarde_banque_${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+            }
+
+            // Méthode pour restaurer les données (import)
+            importData(fileContent) {
+                try {
+                    const data = JSON.parse(fileContent);
+                    
+                    Object.entries(data).forEach(([clientName, clientData]) => {
+                        localStorage.setItem(`client_${clientName}`, JSON.stringify(clientData));
+                    });
+                    
+                    this.updateClientList();
+                    this.showNotification('Données importées avec succès.', 'success');
+                } catch (error) {
+                    this.showNotification('Erreur lors de l\'importation des données.', 'danger');
+                }
+            }
+
+            // Méthodes de recherche et filtrage (bonus)
+            searchClients(searchTerm) {
+                const clients = this.getAllClients();
+                return clients.filter(client => 
+                    client.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+
+            // Statistiques globales (bonus)
+            getGlobalStats() {
+                const clients = this.getAllClients();
+                let totalBalance = 0;
+                let totalOperations = 0;
+                let totalDeposits = 0;
+                let totalWithdrawals = 0;
+                
+                clients.forEach(client => {
+                    const clientData = this.getClientData(client);
+                    totalBalance += clientData.balance;
+                    totalOperations += clientData.operations.length;
+                    
+                    clientData.operations.forEach(op => {
+                        if (op.type === 'deposit') {
+                            totalDeposits += op.amount;
+                        } else {
+                            totalWithdrawals += op.amount;
+                        }
+                    });
+                });
+                
+                return {
+                    clientCount: clients.length,
+                    totalBalance,
+                    totalOperations,
+                    totalDeposits,
+                    totalWithdrawals
+                };
+            }
+        }
+
+        // Initialisation de l'application
+        const bankManager = new BankManager();
+
+        // Fonctions utilitaires pour les raccourcis clavier
+        document.addEventListener('keydown', (e) => {
+            // Ctrl+D pour dépôt rapide
+            if (e.ctrlKey && e.key === 'd' && bankManager.currentClient) {
+                e.preventDefault();
+                bankManager.showDepositModal();
+            }
+            
+            // Ctrl+R pour retrait rapide
+            if (e.ctrlKey && e.key === 'r' && bankManager.currentClient) {
+                e.preventDefault();
+                bankManager.showWithdrawModal();
+            }
+            
+            // Ctrl+H pour historique
+            if (e.ctrlKey && e.key === 'h' && bankManager.currentClient) {
+                e.preventDefault();
+                bankManager.showHistoryModal();
+            }
+        });
+
+        // Gestion du drag and drop pour l'import de données
+        document.addEventListener('dragover', (e) => {
+            e.preventDefault();
+        });
+
+        document.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            
+            if (files.length > 0 && files[0].type === 'application/json') {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    bankManager.importData(e.target.result);
+                };
+                reader.readAsText(files[0]);
+            }
+        });
+
+        // Sauvegarde automatique toutes les 5 minutes
+        setInterval(() => {
+            if (bankManager.getAllClients().length > 0) {
+                console.log('Sauvegarde automatique effectuée');
+                // Ici on pourrait implémenter une sauvegarde sur serveur
+            }
+        }, 300000); // 5 minutes
+
+        // Affichage d'informations sur les raccourcis au premier chargement
+        setTimeout(() => {
+            if (localStorage.getItem('firstVisit') !== 'false') {
+                bankManager.showNotification(
+                    'Raccourcis clavier : Ctrl+D (Dépôt), Ctrl+R (Retrait), Ctrl+H (Historique)', 
+                    'info'
+                );
+                localStorage.setItem('firstVisit', 'false');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

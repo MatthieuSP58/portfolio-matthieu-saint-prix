@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MadinExplorer - Découvrez la Martinique : restaurants, randonnées, activités culturelles et sports nautiques. Guide complet par commune.">
+    <meta name="keywords" content="Martinique, tourisme, activités, restaurants, randonnées, plages, culture créole">
+    <meta name="author" content="MadinExplorer">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="MadinExplorer - Découvrez la Martinique">
+    <meta property="og:description" content="Votre guide ultime pour explorer la Martinique et découvrir toutes ses activités par commune.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://madinexplorer.mq">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <title>MadinExplorer - Découvrez la Martinique</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    
+    <!-- Stylesheets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        adventure: {
+                            blue: '#1E40AF',
+                            teal: '#0F766E',
+                            orange: '#EA580C',
+                            sand: '#FDE68A',
+                            green: '#065F46'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --adventure-blue: #151929;
+            --adventure-teal: #151929;
+            --adventure-orange: #EA580C;
+            --adventure-sand: #FDE68A;
+            --adventure-green: #151929;
+            --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+        
+        /* Hero Pattern Optimization */
+        .hero-pattern {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(15, 118, 110, 0.7) 50%, rgba(234, 88, 12, 0.6) 100%);
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        /* Enhanced Card Animations */
+        .activity-card, .pricing-card, .testimonial-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--adventure-blue);
+            position: relative;
+        }
+        
+        .pricing-card.popular::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--adventure-blue), var(--adventure-teal));
+            border-radius: inherit;
+            z-index: -1;
+        }
+        
+        /* Carousel Enhanced Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 90%;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .carousel-slide {
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(20px);
+            z-index: 1;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 2;
+        }
+        
+        .carousel-nav {
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-nav:hover {
+            transform: translateY(-50%) scale(1.15);
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .carousel-nav:focus {
+            outline: 2px solid var(--adventure-sand);
+            outline-offset: 2px;
+        }
+        
+        .carousel-indicator {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .carousel-indicator:focus {
+            outline: 2px solid var(--adventure-sand);
+            outline-offset: 2px;
+        }
+        
+        .carousel-indicator.active {
+            background-color: rgba(255, 255, 255, 1) !important;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Performance Optimizations */
+        .section-container {
+            contain: layout style paint;
+        }
+        
+        /* Loading States */
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        /* Accessibility Improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Focus States */
+        .focus-ring:focus {
+            outline: 2px solid var(--adventure-orange);
+            outline-offset: 2px;
+        }
+        
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-slide {
+                transition: opacity 0.3s ease;
+            }
+            .activity-card:hover {
+                transform: none;
+            }
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Enhanced Responsive Design */
+        @media (max-width: 640px) {
+            .carousel-nav {
+                display: none;
+            }
+            .hero-text {
+                font-size: clamp(1.75rem, 5vw, 3rem);
+            }
+        }
+        
+        @media (min-width: 1920px) {
+            .container-xl {
+                max-width: 1400px;
+            }
+        }
+        
+        /* Custom Animations */
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Enhanced Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--adventure-orange) 0%, #dc2626 100%);
+            transform: translateY(0);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(234, 88, 12, 0.3);
+        }
+        
+        .btn-secondary {
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-adventure-orange text-white px-4 py-2 rounded-md z-50">
+        Aller au contenu principal
+    </a>
+
+    <!-- Navigation -->
+    <nav class="bg-adventure-blue fixed w-full z-40 shadow-lg" role="navigation" aria-label="Navigation principale">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-white text-xl font-bold">
+                        <i class="fas fa-map-marked-alt mr-2" aria-hidden="true"></i>
+                       <img src= "../Madin_Explorer/Madin_Explorer_logo-removebg-preview.png" alt="Logo" class="w-80 h-80">
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="text-adventure-sand hover:text-white px-3 py-2 focus-ring rounded-md transition-colors">Accueil</a>
+                    <a href="#activites" class="text-white hover:text-adventure-sand px-3 py-2 focus-ring rounded-md transition-colors">Activités</a>
+                    <a href="#abonnement" class="text-white hover:text-adventure-sand px-3 py-2 focus-ring rounded-md transition-colors">Abonnements</a>
+                    <a href="#contact" class="text-white hover:text-adventure-sand px-3 py-2 focus-ring rounded-md transition-colors">Contact</a>
+                    <button class="btn-primary text-white px-4 py-2 rounded-md focus-ring">Connexion</button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button 
+                        id="menu-btn" 
+                        class="text-white focus-ring p-2 rounded-md"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        aria-label="Ouvrir le menu de navigation"
+                    >
+                        <i class="fas fa-bars text-xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-adventure-blue pb-3" role="menu">
+            <a href="#accueil" class="block text-adventure-sand hover:text-white px-3 py-2 focus-ring" role="menuitem">Accueil</a>
+            <a href="#activites" class="block text-white hover:text-adventure-sand px-3 py-2 focus-ring" role="menuitem">Activités</a>
+            <a href="#abonnement" class="block text-white hover:text-adventure-sand px-3 py-2 focus-ring" role="menuitem">Abonnements</a>
+            <a href="#contact" class="block text-white hover:text-adventure-sand px-3 py-2 focus-ring" role="menuitem">Contact</a>
+            <div class="px-3 py-2">
+                <button class="btn-primary text-white px-4 py-2 rounded-md w-full focus-ring">Connexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Hero Section with Enhanced Carousel -->
+        <section id="accueil" class="hero-pattern text-white relative overflow-hidden" style="min-height: 90vh;" aria-label="Section d'accueil">
+            <div class="carousel-container relative w-full h-full">
+                <!-- Slide 1 (anciennement Slide 2) -->
+                <div class="carousel-slide active absolute inset-0 flex items-center justify-center" role="tabpanel" aria-label="Slide 1 sur 3">
+                    <div class="absolute inset-0 w-full h-full overflow-hidden">
+                        <img src="pexels-madinexplorer.jpg" alt="Plage de Martinique">
+                        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                        <h1 class="hero-text text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                            Des plages paradisiaques vous attendent
+                        </h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                            Sable blanc, eaux turquoises et cocotiers : le paradis sur terre
+                        </p>
+                        <a href="#activites" class="inline-block bg-adventure-teal hover:bg-teal-700 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-adventure-teal">
+                            Découvrir les plages
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 (anciennement Slide 1) -->
+                <div class="carousel-slide absolute inset-0 flex items-center justify-center" role="tabpanel" aria-label="Slide 2 sur 3">
+                    <div class="absolute inset-0 w-full h-full overflow-hidden">
+                        <img src="pexels-madinexplorer2.jpg" alt="Paysage de Martinique">
+                        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                        <h1 class="hero-text text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                            Explorez la Martinique comme jamais auparavant
+                        </h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                            Découvrez les trésors cachés de l'île aux fleurs grâce à notre guide interactif
+                        </p>
+                        <a href="#activites" class="inline-block bg-adventure-orange hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-adventure-orange">
+                            Commencer l'aventure
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="carousel-slide absolute inset-0 flex items-center justify-center" role="tabpanel" aria-label="Slide 3 sur 3">
+                    <div class="absolute inset-0 w-full h-full overflow-hidden">
+                        <img src="pexels-madinexplorer3.jpg" alt="Nature de Martinique">
+                        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                        <h1 class="hero-text text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                            Goûtez aux saveurs créoles
+                        </h1>
+                        <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto opacity-90">
+                            Accras, colombo, ti-punch... Plongez dans la richesse culinaire martiniquaise avec nos recommandations de restaurants.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <button class="btn-primary text-white font-bold py-3 px-8 rounded-lg text-lg focus-ring">
+                                Découvrir les restaurants
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enhanced Navigation Controls -->
+            <button 
+                id="prev-slide" 
+                class="carousel-nav absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full focus-ring"
+                aria-label="Slide précédent"
+            >
+                <i class="fas fa-chevron-left text-xl" aria-hidden="true"></i>
+            </button>
+            <button 
+                id="next-slide" 
+                class="carousel-nav absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full focus-ring"
+                aria-label="Slide suivant"
+            >
+                <i class="fas fa-chevron-right text-xl" aria-hidden="true"></i>
+            </button>
+            
+            <!-- Enhanced Indicators -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3" role="tablist" aria-label="Navigation du carrousel">
+                <button 
+                    class="carousel-indicator active w-3 h-3 rounded-full bg-white bg-opacity-70 focus-ring" 
+                    data-slide="0"
+                    role="tab"
+                    aria-selected="true"
+                    aria-label="Aller au slide 1"
+                ></button>
+                <button 
+                    class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-30 focus-ring" 
+                    data-slide="1"
+                    role="tab"
+                    aria-selected="false"
+                    aria-label="Aller au slide 2"
+                ></button>
+                <button 
+                    class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-30 focus-ring" 
+                    data-slide="2"
+                    role="tab"
+                    aria-selected="false"
+                    aria-label="Aller au slide 3"
+                ></button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section-container py-16 bg-white" aria-label="Nos fonctionnalités">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-adventure-blue">Une île, des milliers d'expériences</h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">MadinExplorer vous guide à travers la Martinique pour découvrir ses trésors cachés et ses activités incontournables.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" role="list">
+                    <div class="text-center p-6 rounded-lg" role="listitem">
+                        <div class="bg-adventure-teal w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt text-white text-2xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-adventure-green mb-2">Par Commune</h3>
+                        <p class="text-gray-600">Trouvez toutes les activités disponibles dans chaque commune de la Martinique.</p>
+                    </div>
+                    
+                    <div class="text-center p-6 rounded-lg" role="listitem">
+                        <div class="bg-adventure-orange w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-filter text-white text-2xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-adventure-green mb-2">Filtres Avancés</h3>
+                        <p class="text-gray-600">Filtrez par type d'activité, budget, accessibilité et bien plus.</p>
+                    </div>
+                    
+                    <div class="text-center p-6 rounded-lg" role="listitem">
+                        <div class="bg-adventure-blue w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-mobile-alt text-white text-2xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-adventure-green mb-2">100% Responsive</h3>
+                        <p class="text-gray-600">Accédez à toutes les fonctionnalités depuis votre mobile, tablette ou ordinateur.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activites" class="section-container py-16 bg-adventure-sand" aria-label="Types d'activités">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-adventure-blue">Types d'activités</h2>
+                    <p class="text-gray-700 mt-4 max-w-2xl mx-auto">Découvrez la diversité des expériences que vous réserve la Martinique</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" role="list">
+                    <article class="activity-card bg-white rounded-lg shadow-md p-6 text-center" role="listitem">
+                        <div class="bg-adventure-teal w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-utensils text-white text-xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-adventure-green mb-2">Restaurants</h3>
+                        <p class="text-gray-600 text-sm">Découvrez les saveurs locales et internationales</p>
+                    </article>
+                    
+                    <article class="activity-card bg-white rounded-lg shadow-md p-6 text-center" role="listitem">
+                        <div class="bg-adventure-orange w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-hiking text-white text-xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-adventure-green mb-2">Randonnées</h3>
+                        <p class="text-gray-600 text-sm">Parcourez les sentiers de l'île aux merveilles</p>
+                    </article>
+                    
+                    <article class="activity-card bg-white rounded-lg shadow-md p-6 text-center" role="listitem">
+                        <div class="bg-adventure-blue w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-university text-white text-xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-adventure-green mb-2">Culture</h3>
+                        <p class="text-gray-600 text-sm">Musées, sites historiques et culturels</p>
+                    </article>
+                    
+                    <article class="activity-card bg-white rounded-lg shadow-md p-6 text-center" role="listitem">
+                        <div class="bg-adventure-green w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-water text-white text-xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-adventure-green mb-2">Sports Nautiques</h3>
+                        <p class="text-gray-600 text-sm">Jet-ski, plongée, snorkeling et plus</p>
+                    </article>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button class="btn-primary bg-adventure-blue text-white font-bold py-3 px-8 rounded-lg focus-ring">
+                        Voir toutes les activités
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription Section -->
+        <section id="abonnement" class="section-container py-16 bg-white" aria-label="Plans d'abonnement">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-adventure-blue">Choisissez votre abonnement</h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Accédez à toutes les fonctionnalités selon vos besoins</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" role="list">
+                    <article class="pricing-card bg-white border border-gray-200 rounded-xl p-8 text-center shadow-sm" role="listitem">
+                        <h3 class="text-2xl font-bold text-adventure-blue mb-4">Découverte</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-adventure-green">Gratuit</span>
+                            <span class="text-gray-600">/toujours</span>
+                        </div>
+                        <ul class="mb-8 space-y-3" role="list">
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Accès basique aux activités
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                3 recherches par jour
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-times text-gray-400 mr-2" aria-hidden="true"></i> 
+                                Contenu premium
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-times text-gray-400 mr-2" aria-hidden="true"></i> 
+                                Réservations intégrées
+                            </li>
+                        </ul>
+                        <button class="bg-gray-200 text-gray-700 font-bold py-3 px-8 rounded-lg w-full focus-ring hover:bg-gray-300 transition-colors">
+                            Commencer gratuitement
+                        </button>
+                    </article>
+                    
+                    <article class="pricing-card popular bg-white rounded-xl p-8 text-center shadow-lg relative" role="listitem">
+                        <div class="absolute top-0 right-0 bg-adventure-blue text-white text-xs font-bold px-4 py-1 rounded-bl-lg">
+                            Populaire
+                        </div>
+                        <h3 class="text-2xl font-bold text-adventure-blue mb-4">Explorateur</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-adventure-green">9,99€</span>
+                            <span class="text-gray-600">/mois</span>
+                        </div>
+                        <ul class="mb-8 space-y-3" role="list">
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Accès complet à toutes les activités
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Recherches illimitées
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Contenu premium
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Réservations intégrées
+                            </li>
+                        </ul>
+                        <button class="btn-primary bg-adventure-blue text-white font-bold py-3 px-8 rounded-lg w-full focus-ring">
+                            S'abonner
+                        </button>
+                    </article>
+                    
+                    <article class="pricing-card bg-white border border-gray-200 rounded-xl p-8 text-center shadow-sm" role="listitem">
+                        <h3 class="text-2xl font-bold text-adventure-blue mb-4">Aventurier</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-adventure-green">29,99€</span>
+                            <span class="text-gray-600">/an</span>
+                        </div>
+                        <ul class="mb-8 space-y-3" role="list">
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Tous les avantages Explorateur
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Accès anticipé aux nouvelles fonctionnalités
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Support prioritaire
+                            </li>
+                            <li class="text-gray-600" role="listitem">
+                                <i class="fas fa-check text-adventure-teal mr-2" aria-hidden="true"></i> 
+                                Économisez 16% vs mensuel
+                            </li>
+                        </ul>
+                        <button class="btn-primary bg-adventure-blue text-white font-bold py-3 px-8 rounded-lg w-full focus-ring">
+                            Choisir cet abonnement
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section-container py-16 bg-adventure-teal text-white" aria-label="Témoignages clients">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold">Ce que disent nos explorateurs</h2>
+                    <p class="mt-4 max-w-2xl mx-auto opacity-90">Découvrez les expériences de ceux qui ont exploré la Martinique avec nous</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" role="list">
+                    <article class="testimonial-card bg-white bg-opacity-10 p-6 rounded-lg backdrop-filter backdrop-blur-sm" role="listitem">
+                        <div class="flex items-center mb-4" aria-label="5 étoiles sur 5">
+                            <div class="text-adventure-sand text-2xl">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <blockquote class="italic mb-4">
+                            "Grâce à MadinExplorer, j'ai découvert des restaurants authentiques que je n'aurais jamais trouvés autrement. Une véritable mine d'or !"
+                        </blockquote>
+                        <footer class="flex items-center">
+                            <div class="w-12 h-12 bg-adventure-sand rounded-full flex items-center justify-center text-adventure-blue font-bold mr-3">
+                                ML
+                            </div>
+                            <div>
+                                <cite class="font-semibold not-italic">Marie L.</cite>
+                                <p class="text-adventure-sand text-sm">Touriste de France</p>
+                            </div>
+                        </footer>
+                    </article>
+                    
+                    <article class="testimonial-card bg-white bg-opacity-10 p-6 rounded-lg backdrop-filter backdrop-blur-sm" role="listitem">
+                        <div class="flex items-center mb-4" aria-label="5 étoiles sur 5">
+                            <div class="text-adventure-sand text-2xl">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <blockquote class="italic mb-4">
+                            "En tant que local, je pensais connaître toute l'île. MadinExplorer m'a prouvé le contraire avec ses suggestions personnalisées !"
+                        </blockquote>
+                        <footer class="flex items-center">
+                            <div class="w-12 h-12 bg-adventure-sand rounded-full flex items-center justify-center text-adventure-blue font-bold mr-3">
+                                JP
+                            </div>
+                            <div>
+                                <cite class="font-semibold not-italic">Jean P.</cite>
+                                <p class="text-adventure-sand text-sm">Résident en Martinique</p>
+                            </div>
+                        </footer>
+                    </article>
+                    
+                    <article class="testimonial-card bg-white bg-opacity-10 p-6 rounded-lg backdrop-filter backdrop-blur-sm" role="listitem">
+                        <div class="flex items-center mb-4" aria-label="4,5 étoiles sur 5">
+                            <div class="text-adventure-sand text-2xl">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <blockquote class="italic mb-4">
+                            "L'application est intuitive et complète. J'ai pu planifier tout mon séjour en Martinique sans aucune difficulté."
+                        </blockquote>
+                        <footer class="flex items-center">
+                            <div class="w-12 h-12 bg-adventure-sand rounded-full flex items-center justify-center text-adventure-blue font-bold mr-3">
+                                SC
+                            </div>
+                            <div>
+                                <cite class="font-semibold not-italic">Sophie C.</cite>
+                                <p class="text-adventure-sand text-sm">Voyageuse solo</p>
+                            </div>
+                        </footer>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section-container py-20 bg-adventure-blue text-white" aria-label="Appel à l'action">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Prêt à explorer la Martinique ?</h2>
+                <p class="text-xl mb-10 max-w-2xl mx-auto opacity-90">Rejoignez des milliers d'explorateurs et découvrez les trésors de l'île</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="btn-primary bg-adventure-orange text-white font-bold py-3 px-8 rounded-lg text-lg focus-ring">
+                        Commencer maintenant
+                    </button>
+                    <button class="btn-secondary border-2 border-white text-white font-bold py-3 px-8 rounded-lg text-lg focus-ring">
+                        Contactez-nous
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12" role="contentinfo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-map-marked-alt mr-2" aria-hidden="true"></i>
+                        MadinExplorer
+                    </h3>
+                    <p class="text-gray-400">Votre guide ultime pour explorer la Martinique et découvrir toutes ses activités.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Navigation</h4>
+                    <ul class="space-y-2" role="list">
+                        <li><a href="#accueil" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">Accueil</a></li>
+                        <li><a href="#activites" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">Activités</a></li>
+                        <li><a href="#abonnement" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">Abonnements</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Légal</h4>
+                    <ul class="space-y-2" role="list">
+                        <li><a href="#" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">Conditions d'utilisation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">Politique de confidentialité</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">Mentions légales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2" role="list">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-adventure-sand mr-2" aria-hidden="true"></i>
+                            <a href="mailto:contact@madinexplorer.mq" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">
+                                contact@madinexplorer.mq
+                            </a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-adventure-sand mr-2" aria-hidden="true"></i>
+                            <a href="tel:+596596123456" class="text-gray-400 hover:text-white focus-ring rounded transition-colors">
+                                +596 596 123 456
+                            </a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-adventure-sand mr-2" aria-hidden="true"></i>
+                            <span class="text-gray-400">Fort-de-France, Martinique</span>
+                        </li>
+                    </ul>
+                    <div class="flex mt-4 space-x-4" role="list" aria-label="Réseaux sociaux">
+                        <a href="#" class="text-gray-400 hover:text-adventure-sand focus-ring p-1 rounded transition-colors" aria-label="Facebook">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-adventure-sand focus-ring p-1 rounded transition-colors" aria-label="Instagram">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-adventure-sand focus-ring p-1 rounded transition-colors" aria-label="Twitter">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-adventure-sand focus-ring p-1 rounded transition-colors" aria-label="YouTube">
+                            <i class="fab fa-youtube" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 MadinExplorer. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced JavaScript with Performance Optimizations -->
+    <script>
+        'use strict';
+        
+        // Performance and Accessibility Optimizations
+        class MadinExplorerApp {
+            constructor() {
+                this.currentSlide = 0;
+                this.slides = [];
+                this.indicators = [];
+                this.totalSlides = 0;
+                this.autoPlayInterval = null;
+                this.isUserInteracting = false;
+                
+                // Performance optimization
+                this.debounceTimer = null;
+                this.rafId = null;
+                
+                this.init();
+            }
+            
+            init() {
+                // Wait for DOM to be fully loaded
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => this.setupApp());
+                } else {
+                    this.setupApp();
+                }
+            }
+            
+            setupApp() {
+                this.setupCarousel();
+                this.setupMobileMenu();
+                this.setupScrollAnimations();
+                this.setupAccessibility();
+                this.setupPerformanceOptimizations();
+            }
+            
+            setupCarousel() {
+                this.slides = document.querySelectorAll('.carousel-slide');
+                this.indicators = document.querySelectorAll('.carousel-indicator');
+                this.totalSlides = this.slides.length;
+                
+                if (this.totalSlides === 0) return;
+                
+                // Event listeners for navigation
+                const nextBtn = document.getElementById('next-slide');
+                const prevBtn = document.getElementById('prev-slide');
+                
+                if (nextBtn) nextBtn.addEventListener('click', () => this.nextSlide());
+                if (prevBtn) prevBtn.addEventListener('click', () => this.prevSlide());
+                
+                // Indicator event listeners
+                this.indicators.forEach((indicator, index) => {
+                    indicator.addEventListener('click', () => this.showSlide(index));
+                    indicator.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            this.showSlide(index);
+                        }
+                    });
+                });
+                
+                // Touch/swipe support
+                this.setupTouchEvents();
+                
+                // Keyboard navigation
+                this.setupKeyboardNavigation();
+                
+                // Auto-play with intersection observer
+                this.setupAutoPlay();
+            }
+            
+            setupTouchEvents() {
+                const heroSection = document.getElementById('accueil');
+                if (!heroSection) return;
+                
+                let touchStartX = 0;
+                let touchEndX = 0;
+                let touchStartY = 0;
+                let touchEndY = 0;
+                
+                const handleTouchStart = (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                    touchStartY = e.changedTouches[0].screenY;
+                };
+                
+                const handleTouchEnd = (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    touchEndY = e.changedTouches[0].screenY;
+                    this.handleSwipe(touchStartX, touchEndX, touchStartY, touchEndY);
+                };
+                
+                heroSection.addEventListener('touchstart', handleTouchStart, { passive: true });
+                heroSection.addEventListener('touchend', handleTouchEnd, { passive: true });
+            }
+            
+            handleSwipe(startX, endX, startY, endY) {
+                const swipeThreshold = 50;
+                const diffX = startX - endX;
+                const diffY = Math.abs(startY - endY);
+                
+                // Ensure it's a horizontal swipe, not vertical scroll
+                if (Math.abs(diffX) > swipeThreshold && diffY < 100) {
+                    if (diffX > 0) {
+                        this.nextSlide();
+                    } else {
+                        this.prevSlide();
+                    }
+                }
+            }
+            
+            setupKeyboardNavigation() {
+                document.addEventListener('keydown', (e) => {
+                    if (document.activeElement && document.activeElement.closest('.carousel-container')) {
+                        switch(e.key) {
+                            case 'ArrowLeft':
+                                e.preventDefault();
+                                this.prevSlide();
+                                break;
+                            case 'ArrowRight':
+                                e.preventDefault();
+                                this.nextSlide();
+                                break;
+                        }
+                    }
+                });
+            }
+            
+            setupAutoPlay() {
+                const heroSection = document.getElementById('accueil');
+                if (!heroSection) return;
+                
+                // Use Intersection Observer for performance
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            this.startAutoPlay();
+                        } else {
+                            this.stopAutoPlay();
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                observer.observe(heroSection);
+                
+                // Pause on user interaction
+                heroSection.addEventListener('mouseenter', () => this.stopAutoPlay());
+                heroSection.addEventListener('mouseleave', () => {
+                    if (!this.isUserInteracting) this.startAutoPlay();
+                });
+                
+                // Track user interaction
+                ['click', 'keydown', 'touchstart'].forEach(event => {
+                    heroSection.addEventListener(event, () => {
+                        this.isUserInteracting = true;
+                        this.stopAutoPlay();
+                        clearTimeout(this.debounceTimer);
+                        this.debounceTimer = setTimeout(() => {
+                            this.isUserInteracting = false;
+                            this.startAutoPlay();
+                        }, 5000);
+                    });
+                });
+            }
+            
+            startAutoPlay() {
+                this.stopAutoPlay();
+                this.autoPlayInterval = setInterval(() => this.nextSlide(), 7000);
+            }
+            
+            stopAutoPlay() {
+                if (this.autoPlayInterval) {
+                    clearInterval(this.autoPlayInterval);
+                    this.autoPlayInterval = null;
+                }
+            }
+            
+            showSlide(n) {
+                if (this.rafId) {
+                    cancelAnimationFrame(this.rafId);
+                }
+                
+                this.rafId = requestAnimationFrame(() => {
+                    // Hide all slides and indicators
+                    this.slides.forEach(slide => slide.classList.remove('active'));
+                    this.indicators.forEach(indicator => {
+                        indicator.classList.remove('active');
+                        indicator.setAttribute('aria-selected', 'false');
+                    });
+                    
+                    // Show current slide
+                    this.currentSlide = (n + this.totalSlides) % this.totalSlides;
+                    this.slides[this.currentSlide].classList.add('active');
+                    this.indicators[this.currentSlide].classList.add('active');
+                    this.indicators[this.currentSlide].setAttribute('aria-selected', 'true');
+                    
+                    // Announce to screen readers
+                    this.announceSlideChange();
+                });
+            }
+            
+            nextSlide() {
+                this.showSlide(this.currentSlide + 1);
+            }
+            
+            prevSlide() {
+                this.showSlide(this.currentSlide - 1);
+            }
+            
+            announceSlideChange() {
+                // Create or update live region for screen readers
+                let liveRegion = document.getElementById('carousel-live-region');
+                if (!liveRegion) {
+                    liveRegion = document.createElement('div');
+                    liveRegion.id = 'carousel-live-region';
+                    liveRegion.setAttribute('aria-live', 'polite');
+                    liveRegion.setAttribute('aria-atomic', 'true');
+                    liveRegion.className = 'sr-only';
+                    document.body.appendChild(liveRegion);
+                }
+                
+                liveRegion.textContent = `Slide ${this.currentSlide + 1} sur ${this.totalSlides}`;
+            }
+            
+            setupMobileMenu() {
+                const menuBtn = document.getElementById('menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                
+                if (!menuBtn || !mobileMenu) return;
+                
+                menuBtn.addEventListener('click', () => {
+                    const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+                    
+                    menuBtn.setAttribute('aria-expanded', !isExpanded);
+                    mobileMenu.classList.toggle('hidden');
+                    
+                    // Focus management
+                    if (!isExpanded) {
+                        const firstMenuItem = mobileMenu.querySelector('a, button');
+                        if (firstMenuItem) firstMenuItem.focus();
+                    }
+                });
+                
+                // Close menu on escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                        mobileMenu.classList.add('hidden');
+                        menuBtn.focus();
+                    }
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            }
+            
+            setupScrollAnimations() {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    return;
+                }
+                
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px 0px -100px 0px',
+                    threshold: 0.1
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+                
+                // Observe elements with animation
+                const animatedElements = document.querySelectorAll('.activity-card, .pricing-card, .testimonial-card');
+                animatedElements.forEach(element => {
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(30px)';
+                    element.style.transition = 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    observer.observe(element);
+                });
+            }
+            
+            setupAccessibility() {
+                // Skip link functionality
+                const skipLink = document.querySelector('a[href="#main-content"]');
+                if (skipLink) {
+                    skipLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const mainContent = document.getElementById('main-content');
+                        if (mainContent) {
+                            mainContent.focus();
+                            mainContent.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                }
+                
+                // Ensure main content is focusable
+                const mainContent = document.getElementById('main-content');
+                if (mainContent) {
+                    mainContent.setAttribute('tabindex', '-1');
+                }
+            }
+            
+            setupPerformanceOptimizations() {
+                // Lazy load images when they come into view
+                if ('IntersectionObserver' in window) {
+                    const imageObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                const img = entry.target;
+                                if (img.dataset.src) {
+                                    img.src = img.dataset.src;
+                                    img.removeAttribute('data-src');
+                                    imageObserver.unobserve(img);
+                                }
+                            }
+                        });
+                    });
+                    
+                    document.querySelectorAll('img[data-src]').forEach(img => {
+                        imageObserver.observe(img);
+                    });
+                }
+                
+                // Preload critical resources
+                this.preloadCriticalResources();
+            }
+            
+            preloadCriticalResources() {
+                // Preload hero images if they exist
+                const heroImages = [
+                    // Add hero image URLs here when available
+                ];
+                
+                heroImages.forEach(src => {
+                    const link = document.createElement('link');
+                    link.rel = 'preload';
+                    link.as = 'image';
+                    link.href = src;
+                    document.head.appendChild(link);
+                });
+            }
+        }
+        
+        // Initialize the application
+        new MadinExplorerApp();
+        
+        // Service Worker registration for PWA capabilities
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .catch(err => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
